@@ -21,11 +21,11 @@ export async function POST(request) {
 
     const data = results.data;
 
-    const requiredHeaders = ['cod', 'quantidade', 'data_chegada'];
+    const requiredHeaders = ['cod'];
     const actualHeaders = results.meta.fields;
     if (!requiredHeaders.every(h => actualHeaders.includes(h))) {
         return NextResponse.json({
-            error: `Cabeçalho inválido. Certifique-se de que a planilha contém as colunas: ${requiredHeaders.join(', ')}`
+            error: `Cabeçalho inválido. Certifique-se de que a planilha contém a coluna: ${requiredHeaders.join(', ')}`
         }, { status: 400 });
     }
 
@@ -35,25 +35,16 @@ export async function POST(request) {
 
     for (const row of data) {
       const COD = row['cod'];
-      const Quantidade = row['quantidade'];
-      const data_chegada = row['data_chegada'];
 
       if (!COD) {
         console.warn('Linha ignorada: COD não encontrado', row);
-        continue;
-      }
-      
-      const parsedQuantidade = parseInt(Quantidade, 10);
-      if (isNaN(parsedQuantidade)) {
-        erros.push(`Produto ${COD}: Quantidade "${Quantidade}" não é um número válido.`);
         continue;
       }
 
       const { data: updatedData, error, count } = await supabase
         .from('produtos')
         .update({
-          'QUANTIDADE EM IMPORTAÇÃO': parsedQuantidade,
-          'DATA PREVISÃO DE CHEGADA': data_chegada || null,
+          'QUANTIDADE EM IMPORTAÇÃO': 0,
         })
         .eq('COD', String(COD).trim())
         .select();

@@ -208,9 +208,8 @@ export default function UploadImportacao() {
 
         <div className="text-sm text-gray-500 space-y-1">
           <p><strong>Formato esperado:</strong></p>
-          <p>• Arquivo CSV com as colunas: COD, quantidade, data_chegada</p>
-          <p>• Os nomes das colunas não diferenciam maiúsculas de minúsculas.</p>
-          <p>• A data deve estar no formato AAAA-MM-DD.</p>
+          <p>• Arquivo CSV com a coluna: COD</p>
+          <p>• O nome da coluna não diferencia maiúsculas de minúsculas.</p>
         </div>
       </CardContent>
     </Card>
